@@ -14,7 +14,7 @@ export function InstallButton() {
   const install = useInstall();
   const [help, setHelp] = useState(false);
 
-  if (!install.ready || install.standalone) return null;
+  if (!install.showInstall) return null;
 
   const onClick = async () => {
     if (install.canPrompt) await install.prompt();
